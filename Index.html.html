@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerpen Buatan Aku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ivory: #FAF8F3;
+    --cream: #F4EFE5;
+    --beige: #EDE5D8;
+    --warm-gray: #D8D3C8;
+    --sage: #B2BCA8;
+    --dusty-blue: #B9C8D5;
+    --mist: #D4DCE3;
+    --text-dark: #4A4640;
+    --text-mid: #7A7268;
+    --text-light: #A09890;
+    --accent-sage: #8FA887;
+    --accent-blue: #8BA3B5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--text-dark);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 2;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--ivory); }
+  ::-webkit-scrollbar-thumb { background: var(--warm-gray); border-radius: 2px; }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in-delay-1 { transition-delay: 0.15s; }
+  .fade-in-delay-2 { transition-delay: 0.3s; }
+  .fade-in-delay-3 { transition-delay: 0.45s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(170deg, #EEE9DF 0%, #F7F3ED 40%, #E8EFF4 100%);
+    overflow: hidden;
+    padding: 60px 24px;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse at center, rgba(255,248,235,0.7) 0%, rgba(230,240,248,0.2) 50%, transparent 75%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--text-light); margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 1.2s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 9vw, 96px);
+    font-weight: 300; font-style: italic;
+    line-height: 1.1; text-align: center;
+    color: var(--text-dark); letter-spacing: -1px;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 1.4s ease 0.5s forwards;
+  }
+  .hero-subtitle {
+    font-size: 14px; font-weight: 300;
+    letter-spacing: 2.5px; color: var(--text-mid);
+    text-align: center;
+    opacity: 0; animation: fadeUp 1.4s ease 0.8s forwards;
+    margin-bottom: 80px;
+  }
+  .hero-window {
+    opacity: 0; animation: fadeUp 1.6s ease 1s forwards;
+    margin-bottom: 60px;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+    opacity: 0; animation: fadeUp 1s ease 1.8s forwards;
+  }
+  .scroll-hint span { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-light); }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--warm-gray), transparent);
+    animation: pulse-line 2s ease-in-out infinite;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+
+  /* ─── SECTIONS ─── */
+  .story-section {
+    padding: 100px 24px;
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .section-accent {
+    position: absolute; left: -1px;
+    top: 30%; bottom: 30%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--warm-gray), transparent);
+  }
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--text-light);
+    display: block; margin-bottom: 20px; font-style: italic;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 300; font-style: italic;
+    line-height: 1.25; color: var(--text-dark);
+    margin-bottom: 40px;
+  }
+  .section-body { color: var(--text-mid); font-size: 16.5px; line-height: 2.1; font-weight: 300; }
+  .section-body p + p { margin-top: 28px; }
+  .word-empty {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-style: italic;
+    color: var(--text-dark); font-weight: 300;
+    display: block; margin-top: 12px;
+  }
+  .word-away {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-style: italic;
+    color: var(--text-dark); font-weight: 300;
+    line-height: 1.6; display: block; margin-top: 10px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    padding: 70px 24px;
+    max-width: 720px; margin: 0 auto;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 20px;
+  }
+  .divider-line { width: 1px; height: 60px; background: linear-gradient(to bottom, transparent, var(--warm-gray), transparent); }
+  .divider-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--warm-gray); }
+
+  /* ─── QUOTE ─── */
+  .quote-section {
+    padding: 80px 24px;
+    display: flex; justify-content: center;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--mist) 100%);
+  }
+  .quote-inner { max-width: 600px; text-align: center; }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; line-height: 0.5;
+    color: var(--warm-gray); display: block; margin-bottom: 30px;
+  }
+  .quote-text {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(18px, 3vw, 26px);
+    line-height: 1.7; color: var(--text-dark); font-weight: 400;
+  }
+  .quote-attr { margin-top: 28px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-light); }
+
+  /* ─── ILLUSTRATION BAND ─── */
+  .illustration-band {
+    padding: 60px 24px;
+    display: flex; justify-content: center; align-items: center;
+    gap: 40px; flex-wrap: wrap;
+    background: var(--cream); opacity: 0.95;
+  }
+  .illus-item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .illus-label { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-light); }
+
+  /* ─── LANDSCAPE ─── */
+  .landscape-band {
+    width: 100%; overflow: hidden;
+    height: 220px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(to bottom, #D9E3EB 0%, #EBE8E3 100%);
+  }
+
+  /* ─── CLOSING ─── */
+  #closing {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 80px 24px; text-align: center;
+    background: linear-gradient(180deg, var(--ivory) 0%, #E8EDF0 50%, var(--ivory) 100%);
+    position: relative; overflow: hidden;
+  }
+  #closing::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 200px;
+    background: linear-gradient(to top, rgba(230,238,243,0.5), transparent);
+    pointer-events: none;
+  }
+  .closing-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 300; font-style: italic;
+    color: var(--text-dark); line-height: 1.3;
+    margin-bottom: 40px; max-width: 600px;
+  }
+  .closing-body { max-width: 540px; color: var(--text-mid); font-size: 16px; line-height: 2.1; }
+  .closing-body p + p { margin-top: 24px; }
+  .closing-final {
+    margin-top: 60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 20px;
+    color: var(--text-light); letter-spacing: 1px;
+  }
+  .closing-line {
+    margin-top: 60px; width: 1px; height: 80px;
+    background: linear-gradient(to bottom, var(--warm-gray), transparent);
+  }
+  footer {
+    text-align: center; padding: 40px 24px 60px;
+    font-size: 12px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--text-light);
+    background: var(--ivory);
+  }
+
+  @media (max-width: 600px) {
+    .story-section { padding: 70px 20px; }
+    .landscape-band { height: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-tag">Sebuah Kisah Sunyi</p>
+  <h1 class="hero-title">dia</h1>
+  <p class="hero-subtitle">sebuah catatan dari sudut yang paling hening</p>
+
+  <!-- reminder note -->
+  <div style="margin-top:8px; max-width:420px; background:rgba(255,255,255,0.55); border:1px solid rgba(210,200,188,0.6); border-radius:6px; padding:20px 28px; text-align:center; backdrop-filter:blur(6px); opacity:0; animation:fadeUp 1.4s ease 1s forwards;">
+    <p style="font-family:'Lato',sans-serif; font-weight:300; font-size:13.5px; color:var(--text-mid); line-height:2;">
+      Nanti ada pesan-pesan aku buat kamuuu kokk di akhir cerita, jadi baca cerpen ini sampai habiss yahh 🤍<br>
+      <span style="color:var(--text-light); font-size:12.5px;">tapi kalo kamu mau skip aja gapapa kokk, langsung ke pesan yang aku kasi — gaada hubungannya juga si sama cerpennya.</span>
+    </p>
+  </div>
+
+  <div class="hero-window">
+    <svg width="160" height="200" viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="140" height="180" rx="6" fill="#F0EBE2" stroke="#D0C9BC" stroke-width="1.5"/>
+      <line x1="80" y1="10" x2="80" y2="190" stroke="#D0C9BC" stroke-width="1"/>
+      <line x1="10" y1="100" x2="150" y2="100" stroke="#D0C9BC" stroke-width="1"/>
+      <rect x="11" y="11" width="68" height="88" rx="2" fill="url(#skyH1)"/>
+      <rect x="81" y="11" width="68" height="88" rx="2" fill="url(#skyH1)"/>
+      <rect x="11" y="101" width="68" height="88" rx="2" fill="#EDE8E0"/>
+      <rect x="81" y="101" width="68" height="88" rx="2" fill="#EDE8E0"/>
+      <ellipse cx="80" cy="50" rx="55" ry="25" fill="url(#lightRayH)" opacity="0.5"/>
+      <ellipse cx="35" cy="35" rx="18" ry="8" fill="white" opacity="0.7"/>
+      <ellipse cx="50" cy="30" rx="12" ry="6" fill="white" opacity="0.5"/>
+      <ellipse cx="110" cy="40" rx="20" ry="7" fill="white" opacity="0.6"/>
+      <path d="M10 10 Q20 50 18 100 L10 100Z" fill="#E4DDD2" opacity="0.8"/>
+      <path d="M150 10 Q140 50 142 100 L150 100Z" fill="#E4DDD2" opacity="0.8"/>
+      <ellipse cx="80" cy="160" rx="40" ry="8" fill="rgba(255,248,235,0.4)"/>
+      <defs>
+        <radialGradient id="skyH1" cx="50%" cy="0%" r="100%">
+          <stop offset="0%" stop-color="#C8D8E8"/>
+          <stop offset="100%" stop-color="#D9E6F0"/>
+        </radialGradient>
+        <radialGradient id="lightRayH" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF8EB" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#FFF8EB" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Gulir ke bawah</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- I: AWAL -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">I &mdash; Permulaan</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Biasa Saja.</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Sejak lahir, ia tumbuh sebagai anak yang tampak biasa saja. Tidak terlalu menonjol, tidak pula tertinggal. Dalam pelajaran, ia cukup cerdas untuk dibilang pintar, meski tak pernah benar-benar menjadi yang terbaik.</p>
+    <p>Dalam sifat, ia merasa dirinya adalah orang yang baik. Tidak sempurna, tapi cukup untuk berusaha tidak menyakiti siapa pun.</p>
+  </div>
+</div>
+
+
+
+<!-- II: MASA KECIL -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">II &mdash; Masa Kecil</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Hati yang Masih Sangat Rapuh</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Waktu kecil, hatinya masih sangat rapuh. Ia mudah menangis untuk hal-hal yang sebenarnya sepele. Saat berebut ayunan dengan teman, air matanya langsung jatuh. Saat pipinya dicubit terlalu keras, ia menangis tanpa bisa menahan.</p>
+    <p>Hal-hal kecil terasa besar baginya saat itu.</p>
+  </div>
+</div>
+
+<!-- landscape pagi -->
+<div class="landscape-band fade-in">
+  <svg width="100%" height="220" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C6D6E2"/><stop offset="100%" stop-color="#DDE5E9"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="220" fill="url(#skyB)"/>
+    <ellipse cx="150" cy="60" rx="90" ry="28" fill="white" opacity="0.35"/>
+    <ellipse cx="190" cy="48" rx="55" ry="18" fill="white" opacity="0.3"/>
+    <ellipse cx="600" cy="70" rx="120" ry="30" fill="white" opacity="0.3"/>
+    <ellipse cx="700" cy="55" rx="70" ry="20" fill="white" opacity="0.25"/>
+    <rect y="150" width="900" height="70" fill="#D0C8BC"/>
+    <rect x="370" y="140" width="160" height="80" fill="#C0B8B0" opacity="0.6"/>
+    <line x1="450" y1="145" x2="450" y2="220" stroke="white" stroke-width="2" stroke-dasharray="12,10" opacity="0.4"/>
+    <rect x="80" y="110" width="5" height="45" fill="#A8A09A"/>
+    <ellipse cx="82" cy="108" rx="18" ry="22" fill="#B2BCA6" opacity="0.8"/>
+    <rect x="810" y="115" width="5" height="40" fill="#A8A09A"/>
+    <ellipse cx="812" cy="113" rx="15" ry="18" fill="#B2BCA6" opacity="0.8"/>
+    <!-- person silhouette -->
+    <ellipse cx="450" cy="124" rx="8" ry="8" fill="#8A8480" opacity="0.5"/>
+    <rect x="446" y="130" width="8" height="22" fill="#8A8480" opacity="0.5"/>
+    <line x1="446" y1="140" x2="440" y2="152" stroke="#8A8480" stroke-width="2.5" opacity="0.5" stroke-linecap="round"/>
+    <line x1="454" y1="140" x2="460" y2="152" stroke="#8A8480" stroke-width="2.5" opacity="0.5" stroke-linecap="round"/>
+    <line x1="450" y1="152" x2="445" y2="165" stroke="#8A8480" stroke-width="2.5" opacity="0.5" stroke-linecap="round"/>
+    <line x1="450" y1="152" x2="455" y2="165" stroke="#8A8480" stroke-width="2.5" opacity="0.5" stroke-linecap="round"/>
+    <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFF5D6" stop-opacity="0"/>
+    </radialGradient>
+    <ellipse cx="450" cy="30" rx="80" ry="40" fill="url(#sunG)"/>
+  </svg>
+</div>
+
+<!-- III: PERUBAHAN -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">III &mdash; Perubahan</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Ia Belajar Berhenti Menangis</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Namun waktu terus berjalan. Ia tumbuh. Dan bersama pertumbuhan itu, ia mulai berhenti menangis. Bukan karena ia menjadi kuat, tetapi karena ia belajar satu hal: terlihat lemah hanya akan membuat segalanya semakin sulit.</p>
+    <p>Ia tidak ingin dipandang seperti itu. Ia tidak ingin kehilangan kendali hanya karena orang lain melihatnya rapuh.</p>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line fade-in"></div>
+  <div class="divider-dot fade-in"></div>
+  <div class="divider-line fade-in"></div>
+</div>
+
+<!-- IV: HIDUP BIASA -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">IV &mdash; Hari-hari</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Kehidupan yang Berjalan Biasa Saja</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Sekarang, hidupnya berjalan biasa saja. Nilai akademiknya tidak istimewa. Wajahnya tidak tampan. Ia tidak pandai olahraga. Ia juga tidak terlalu pandai bersosialisasi. Banyak hal yang ia inginkan terasa seperti bukan miliknya.</p>
+    <p>Namun ada satu hal yang belum berubah. Ia masih merasa dirinya cukup baik sebagai manusia. Ia masih membantu orang lain sebisanya.</p>
+    <p>Hanya saja, ada satu perasaan yang semakin sering muncul—</p>
+    <span class="word-empty">kosong.</span>
+  </div>
+</div>
+
+<!-- ilustrasi -->
+<div class="illustration-band fade-in">
+  <div class="illus-item">
+    <svg width="100" height="110" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="70" width="90" height="8" rx="2" fill="#C8BFB4"/>
+      <rect x="10" y="78" width="4" height="30" rx="1" fill="#B8AFA4"/>
+      <rect x="86" y="78" width="4" height="30" rx="1" fill="#B8AFA4"/>
+      <rect x="30" y="42" width="40" height="30" rx="2" fill="#B8C8D4"/>
+      <line x1="50" y1="42" x2="50" y2="72" stroke="white" stroke-width="1" opacity="0.5"/>
+      <line x1="32" y1="52" x2="48" y2="52" stroke="white" stroke-width="0.8" opacity="0.4"/>
+      <line x1="32" y1="57" x2="48" y2="57" stroke="white" stroke-width="0.8" opacity="0.4"/>
+      <line x1="52" y1="52" x2="68" y2="52" stroke="white" stroke-width="0.8" opacity="0.4"/>
+      <line x1="52" y1="57" x2="68" y2="57" stroke="white" stroke-width="0.8" opacity="0.4"/>
+      <ellipse cx="22" cy="68" rx="16" ry="5" fill="rgba(255,245,200,0.5)"/>
+      <rect x="19" y="20" width="2" height="50" fill="#C8C0B8"/>
+      <polygon points="10,20 34,20 28,8" fill="#D0C8BC"/>
+      <ellipse cx="22" cy="20" rx="13" ry="4" fill="rgba(255,248,220,0.6)"/>
+      <rect x="72" y="52" width="3" height="18" rx="1" fill="#D4A870" transform="rotate(-10 72 52)"/>
+    </svg>
+    <span class="illus-label">meja belajar</span>
+  </div>
+  <div class="illus-item">
+    <svg width="90" height="110" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="15" y="70" width="4" height="35" rx="1" fill="#BEB5A8"/>
+      <rect x="71" y="70" width="4" height="35" rx="1" fill="#BEB5A8"/>
+      <rect x="10" y="62" width="70" height="10" rx="4" fill="#D0C9BE"/>
+      <rect x="10" y="30" width="70" height="34" rx="4" fill="#D8D1C6"/>
+      <line x1="20" y1="36" x2="70" y2="36" stroke="#C0B9AE" stroke-width="1" opacity="0.6"/>
+      <line x1="20" y1="44" x2="70" y2="44" stroke="#C0B9AE" stroke-width="1" opacity="0.6"/>
+      <line x1="20" y1="52" x2="65" y2="52" stroke="#C0B9AE" stroke-width="1" opacity="0.4"/>
+      <ellipse cx="45" cy="107" rx="28" ry="4" fill="rgba(180,170,160,0.2)"/>
+    </svg>
+    <span class="illus-label">kursi kosong</span>
+  </div>
+  <div class="illus-item">
+    <svg width="90" height="110" viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="70" height="85" rx="4" fill="#E8EEF2" stroke="#C8D0D8" stroke-width="1.5"/>
+      <line x1="45" y1="10" x2="45" y2="95" stroke="#C8D0D8" stroke-width="1"/>
+      <line x1="10" y1="52" x2="80" y2="52" stroke="#C8D0D8" stroke-width="1"/>
+      <rect x="11" y="11" width="33" height="40" rx="2" fill="url(#wSky)"/>
+      <rect x="46" y="11" width="33" height="40" rx="2" fill="url(#wSky)"/>
+      <rect x="11" y="53" width="33" height="41" rx="2" fill="#E4E0D8"/>
+      <rect x="46" y="53" width="33" height="41" rx="2" fill="#E4E0D8"/>
+      <ellipse cx="45" cy="20" rx="22" ry="10" fill="rgba(255,248,220,0.6)"/>
+      <defs>
+        <linearGradient id="wSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C0D0DC"/>
+          <stop offset="100%" stop-color="#D5E2EA"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="illus-label">jendela pagi</span>
+  </div>
+</div>
+
+<!-- V: KESENDIRIAN -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">V &mdash; Rutinitas</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Kesendirian yang Menjadi Kebiasaan</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Di sekolah, ia punya cukup teman untuk diajak bicara. Namun di rumah, ia menjalani semuanya sendiri. Makan sendiri, bermain sendiri, tidur sendiri. Pergi les sendiri, pulang sendiri.</p>
+    <p>Ia tidak terlalu mempermasalahkannya. Ia menganggap itu hal biasa.</p>
+  </div>
+</div>
+
+
+
+<!-- VI: PERTEMANAN -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">VI &mdash; Bersama Mereka</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Kelompok yang Tidak Pernah Benar-benar Ia Rasa Miliki</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Lalu suatu hari, ia memiliki sebuah kelompok pertemanan. Bukan sesuatu yang benar-benar ia anggap sebagai miliknya. Ia hanya berada di sana. Sesekali ikut berbicara, sesekali tertawa kecil. Ia tidak pernah benar-benar lepas.</p>
+    <p>Namun tetap saja, ada sesuatu yang berbeda. Bukan karena ia merasa memiliki, dan bukan pula karena ia benar-benar menjadi bagian dari mereka. Ia tetap sendirian seperti biasanya. Hanya saja, untuk sesaat, kesendirian itu terasa sedikit lebih samar.</p>
+  </div>
+</div>
+
+<!-- VII: RETAK -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">VII &mdash; Retakan</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Dan Semuanya Perlahan Retak</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Namun perasaan itu tidak bertahan lama. Kelompok itu perlahan retak. Dan ia tahu, ia adalah bagian dari alasan semuanya hancur.</p>
+    <p>Sejak saat itu, ia mulai merasa dirinya adalah masalah.</p>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line fade-in"></div>
+  <div class="divider-dot fade-in"></div>
+  <div class="divider-line fade-in"></div>
+</div>
+
+<!-- VIII: HUBUNGAN -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">VIII &mdash; Seseorang</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Ia Gagal Lagi</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Ia kemudian memiliki seseorang yang sangat ia sayangi. Namun lagi-lagi, ia gagal. Ia membuat orang itu kecewa sampai menangis.</p>
+    <p>Ia mulai membenci dirinya sendiri. Meski begitu, ia mencoba bertahan.</p>
+  </div>
+</div>
+
+
+
+<!-- IX: PTN -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">IX &mdash; Tekanan</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Ia Ingin Bangga pada Dirinya Sendiri</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Ia fokus pada Ujian PTN. Ia ingin berhasil. Ia ingin merasa bangga pada dirinya sendiri, setidaknya sekali saja.</p>
+    <p>Namun tekanan datang dari berbagai arah. Kekecewaan, perbandingan, rasa tidak cukup. Ia mulai marah, tapi semua kembali ke dirinya sendiri.</p>
+  </div>
+</div>
+
+<!-- landscape mendung -->
+<div class="landscape-band fade-in" style="background: linear-gradient(to bottom, #C4CDD4 0%, #D6DCE0 50%, #DDD8D2 100%);">
+  <svg width="100%" height="220" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="overcast" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#B8C4CC"/>
+        <stop offset="60%" stop-color="#CAD2D8"/>
+        <stop offset="100%" stop-color="#D4CEC8"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="220" fill="url(#overcast)"/>
+    <ellipse cx="120" cy="50" rx="140" ry="40" fill="white" opacity="0.2"/>
+    <ellipse cx="300" cy="35" rx="100" ry="30" fill="white" opacity="0.18"/>
+    <ellipse cx="550" cy="55" rx="180" ry="45" fill="white" opacity="0.22"/>
+    <ellipse cx="780" cy="40" rx="120" ry="35" fill="white" opacity="0.15"/>
+    <rect y="160" width="900" height="60" fill="#C8C0B8" opacity="0.6"/>
+    <rect x="50" y="120" width="6" height="45" fill="#9A9490"/>
+    <ellipse cx="53" cy="116" rx="20" ry="28" fill="#A4ACA0" opacity="0.7"/>
+    <rect x="820" y="125" width="5" height="40" fill="#9A9490"/>
+    <ellipse cx="822" cy="121" rx="18" ry="24" fill="#A4ACA0" opacity="0.7"/>
+    <!-- hunched figure -->
+    <ellipse cx="450" cy="142" rx="10" ry="9" fill="#8C8884" opacity="0.4"/>
+    <path d="M445 150 Q440 165 442 175" stroke="#8C8884" stroke-width="5" fill="none" opacity="0.4" stroke-linecap="round"/>
+    <path d="M455 150 Q460 162 455 172" stroke="#8C8884" stroke-width="5" fill="none" opacity="0.4" stroke-linecap="round"/>
+    <path d="M442 168 Q448 175 455 172" stroke="#8C8884" stroke-width="3.5" fill="none" opacity="0.4" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- X: ORANG TUA SAKIT -->
+<div class="story-section">
+  <div class="section-accent"></div>
+  <span class="section-number fade-in">X &mdash; Reruntuhan</span>
+  <h2 class="section-title fade-in fade-in-delay-1">Lalu Salah Satu Orang Tuanya Masuk Rumah Sakit</h2>
+  <div class="section-body fade-in fade-in-delay-2">
+    <p>Di titik itu, ia merasa dirinya adalah pembawa kesialan. Malam-malamnya menjadi sunyi. Ia merasa dirinya hanya akan melukai orang lain.</p>
+    <p>Dan ia sampai pada satu kesimpulan:</p>
+    <span class="word-away">Mungkin cara terbaik adalah menjauh.</span>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line fade-in"></div>
+  <div class="divider-dot fade-in"></div>
+  <div class="divider-line fade-in"></div>
+</div>
+
+<!-- CLOSING -->
+<section id="closing">
+  <h2 class="closing-title fade-in">Ia Belum Tahu Siapa<br>Sosok yang Ia Inginkan</h2>
+  <div class="closing-body fade-in fade-in-delay-1">
+    <p>Ia tidak tahu apakah itu kabur dari masalah atau bukan. Ia juga tidak tahu masa depannya seperti apa.</p>
+    <p>Namun ia tahu satu hal.</p>
+    <p>Ia ingin menjadi seseorang yang ia inginkan. Meski ia belum tahu siapa sosok itu.</p>
+    <p>Tapi ia yakin —</p>
+  </div>
+  <p class="closing-final fade-in fade-in-delay-2">itu bukan dirinya yang sekarang.</p>
+  <div class="closing-line fade-in fade-in-delay-3"></div>
+
+  <div class="fade-in fade-in-delay-3" style="margin-top: 50px;">
+    <svg width="120" height="150" viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.55">
+      <rect x="8" y="8" width="104" height="134" rx="5" fill="#EAE6E0" stroke="#C8C0B8" stroke-width="1"/>
+      <line x1="60" y1="8" x2="60" y2="142" stroke="#C8C0B8" stroke-width="0.8"/>
+      <line x1="8" y1="75" x2="112" y2="75" stroke="#C8C0B8" stroke-width="0.8"/>
+      <rect x="9" y="9" width="50" height="65" rx="2" fill="url(#dawnSky)"/>
+      <rect x="61" y="9" width="50" height="65" rx="2" fill="url(#dawnSky)"/>
+      <rect x="9" y="76" width="50" height="65" rx="2" fill="#E8E4DC"/>
+      <rect x="61" y="76" width="50" height="65" rx="2" fill="#E8E4DC"/>
+      <defs>
+        <radialGradient id="dawnSky" cx="50%" cy="100%" r="100%">
+          <stop offset="0%" stop-color="#F0E8D0" stop-opacity="0.8"/>
+          <stop offset="60%" stop-color="#D0DCEC"/>
+          <stop offset="100%" stop-color="#C4D4E4"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="60" cy="9" rx="35" ry="16" fill="rgba(255,245,210,0.4)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- LETTER SECTION -->
+<section style="padding: 100px 24px; background: linear-gradient(180deg, #EEE9E0 0%, #F5F1EA 100%);">
+  <div style="max-width: 680px; margin: 0 auto;">
+
+    <div class="fade-in" style="text-align:center; margin-bottom: 60px;">
+      <span style="font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--text-light); font-family:'Lato',sans-serif;">— sebuah surat kecil —</span>
+      <div style="width:1px; height:50px; background:linear-gradient(to bottom, var(--warm-gray), transparent); margin: 20px auto 0;"></div>
+    </div>
+
+    <div class="fade-in fade-in-delay-1" style="background:#FDFAF5; border:1px solid #E0D9CE; border-radius:3px; padding:60px 56px; position:relative; box-shadow:0 4px 30px rgba(0,0,0,0.05), 0 1px 4px rgba(0,0,0,0.04); line-height:2.2;">
+
+      <div style="position:absolute; left:72px; top:0; bottom:0; width:1px; background:rgba(180,160,140,0.12); pointer-events:none;"></div>
+      <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(to right, #C8B8A8, transparent); border-radius:3px 3px 0 0; opacity:0.5;"></div>
+
+      <p class="fade-in" style="font-family:'Cormorant Garamond',serif; font-size:15px; font-style:italic; color:var(--text-light); margin-bottom:32px; letter-spacing:1px;">Untuk kamu yang membaca ini —</p>
+
+      <div style="font-family:'Lato',sans-serif; font-weight:300; font-size:15.5px; color:var(--text-mid); line-height:2.2;">
+
+        <p class="fade-in">Sebenernya aku gatau mau ngomong apa di sini.</p>
+        <p class="fade-in" style="margin-top:22px;">Tapi yang pasti — aku tau kita udah putus.</p>
+        <p class="fade-in fade-in-delay-1" style="margin-top:22px;">Akhir-akhir ini hidup aku kayak agak berat gitu. Mamaku sakit, aku harus ngejar hal yang aku pengen tapi gatau bisa atau enggak, dan aku yang ngecewain kamu terus. Kayaknya berat banget.</p>
+        <p class="fade-in fade-in-delay-1" style="margin-top:22px;">Makanya setiap kamu marah sama aku, aku coba seakan-akan itu nggak terjadi. Bukan karena aku nggak peduli — tapi karena aku takut kalau aku nyelesaiin sesuatu dalam keadaan nggak stabil, aku takut lepas kendali aja.</p>
+
+        <div class="fade-in" style="margin:36px 0; display:flex; align-items:center; gap:16px;">
+          <div style="flex:1; height:1px; background:linear-gradient(to right, transparent, var(--warm-gray));"></div>
+          <div style="width:4px; height:4px; border-radius:50%; background:var(--warm-gray);"></div>
+          <div style="flex:1; height:1px; background:linear-gradient(to left, transparent, var(--warm-gray));"></div>
+        </div>
+
+        <p class="fade-in fade-in-delay-2">Sebulan terakhir ini aku ngerasa hidup aku lumayan berat. Dan di momen ini —</p>
+        <p class="fade-in fade-in-delay-2" style="margin-top:22px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; color:var(--text-dark); font-weight:300; line-height:1.9;">"aku merasa kamu bisa mencari yang lebih baik lagi, karena kalo kita pacaran dan ujung-ujungnya aku cuma nyakitin kamu, buat apa kan?"</p>
+        <p class="fade-in fade-in-delay-2" style="margin-top:22px;">Aku nggak mau kamu sedih dan kecewa gara-gara aku. Aku nggak mau kamu kena dampak kalau suatu saat aku nggak bisa ngendaliin diri sendiri karena penat dan lelah.</p>
+        <p class="fade-in fade-in-delay-2" style="margin-top:22px;">Pokoknya — aku nggak pengen kamu sedih lagi gara-gara aku.</p>
+
+        <div class="fade-in" style="margin:36px 0; display:flex; align-items:center; gap:16px;">
+          <div style="flex:1; height:1px; background:linear-gradient(to right, transparent, var(--warm-gray));"></div>
+          <div style="width:4px; height:4px; border-radius:50%; background:var(--warm-gray);"></div>
+          <div style="flex:1; height:1px; background:linear-gradient(to left, transparent, var(--warm-gray));"></div>
+        </div>
+
+        <p class="fade-in fade-in-delay-3">Oiya — makasi ya. Selama ini udah ngajarin aku banyak hal. Makasi udah ngasih aku banyak hal. Dan makasi banget udah jadi yang pertama buat aku.</p>
+        <p class="fade-in fade-in-delay-3" style="margin-top:22px;">Mungkin endingnya kurang bagus — tapi aku happy pacaran sama kamu. Makasi ya.</p>
+
+        <div class="fade-in fade-in-delay-3" style="margin-top:44px; padding:24px 28px; background:linear-gradient(135deg,#EEF3F0,#EAF0F5); border-left:2px solid var(--sage); border-radius:2px;">
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; color:var(--text-dark); line-height:1.9;">
+            Dan satu hal yang paling penting — jangan lupa makan minimal dua kali sehari ya. Harus sehat. Harus.
+          </p>
+        </div>
+
+        <div class="fade-in fade-in-delay-3" style="margin-top:52px; text-align:right;">
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:var(--text-light); margin-bottom:16px;">pesan terakhir ini kubuat dengan sepenuh hati,</p>
+          <p style="font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:300; font-style:italic; color:var(--text-dark); letter-spacing:1px; line-height:1;">babay, Nayla.</p>
+          <p style="margin-top:14px; font-family:'Cormorant Garamond',serif; font-size:13px; font-style:italic; color:var(--text-light); letter-spacing:2px; text-transform:uppercase;">I Loved You.</p>
+        </div>
+
+      </div>
+
+      <div style="position:absolute; bottom:0; right:0; width:0; height:0; border-style:solid; border-width:0 0 28px 28px; border-color:transparent transparent #EDE6DA transparent; opacity:0.6;"></div>
+    </div>
+
+    <div class="fade-in fade-in-delay-3" style="margin-top:40px; text-align:center;">
+      <p style="font-size:12px; letter-spacing:2.5px; text-transform:uppercase; color:var(--text-light); font-family:'Lato',sans-serif;">simpan ini hanya untuk kita berdua.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Cerpen Buatan Aku &nbsp;&middot;&nbsp; Sebuah Kisah Dalam Hening</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
